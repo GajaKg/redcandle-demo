@@ -16,3 +16,18 @@ export interface QueryParams {
   currentPage: number,
   pageSize: number
 }
+
+export interface ApiError {
+  error?: {
+    code: number,
+    description: string,
+  },
+  status: number;
+  title?: string;
+  description?: string;
+  errors?: Record<string, string[]>;
+}
+
+export type RequestResult<T> =
+  | { success: true; data: T }
+  | { success: false; error: string };

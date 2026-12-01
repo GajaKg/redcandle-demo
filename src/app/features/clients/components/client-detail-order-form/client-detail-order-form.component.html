@@ -1,80 +1,123 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<form [formRoot]="orderForm">
   <div class="flex flex-col">
     <div class="flex gap-4">
       <mat-form-field class="w-1/2">
-        <mat-label>Proizvod</mat-label>
-        <mat-select
-          formControlName="product"
-          matNativeControl
-          required
-          (selectionChange)="onSelectProduct($event.value)"
-        >
-          @for (product of allProducts(); track product.id) {
-            <mat-option [value]="product.id">
-              {{ product.name }}
-            </mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+        <mat-label>Datum unosa </mat-label>
 
-      <mat-form-field class="w-1/2">
-        <span class="text-red-800 text-xs"> </span>
-        <mat-label>Količina {{ productQuantity() }}</mat-label>
         <input
-          formControlName="quantity"
-          matInput
-          [max]="+productQuantity()"
-          type="number"
-        />
-        <mat-error class="text-red-800 text-xs">
-          Na stanju:
-          <strong class="text-red-800 text-xs">{{ productQuantity() }}</strong>
-        </mat-error>
-      </mat-form-field>
-    </div>
-    <div class="flex gap-4">
-      <mat-form-field class="w-1/2">
-        <mat-label>Datum unosa</mat-label>
-        <input
-          formControlName="date"
+          [formField]="orderForm.date"
           matInput
           [matDatepicker]="date"
-          [max]="$safeNavigationMigration(form.get('dateDelivery')?.value)"
         />
+          <!-- [max]="orderModel().dateDelivery" -->
+
         <mat-datepicker-toggle
           matIconSuffix
           [for]="date"
         ></mat-datepicker-toggle>
+
         <mat-datepicker #date></mat-datepicker>
       </mat-form-field>
+
       <mat-form-field class="w-1/2">
         <mat-label>Datum dostave</mat-label>
+
         <input
-          formControlName="dateDelivery"
+          [formField]="orderForm.dateDelivery"
           matInput
           [matDatepicker]="dateDelivery"
-          [min]="$safeNavigationMigration(form.get('date')?.value)"
         />
+          <!-- [min]="orderModel().date" -->
+
         <mat-datepicker-toggle
           matIconSuffix
           [for]="dateDelivery"
         ></mat-datepicker-toggle>
+
         <mat-datepicker #dateDelivery></mat-datepicker>
+        @if (orderForm.dateDelivery().errors().length > 0) {
+          <mat-error>
+            {{ orderForm.dateDelivery().errors()[0].message }}
+          </mat-error>
+        }
       </mat-form-field>
     </div>
+
     <div class="flex gap-4">
       <mat-form-field class="w-1/2">
         <mat-label>Napomena</mat-label>
-        <input formControlName="note" matInput value="" />
+
+        <input [formField]="orderForm.note" matInput />
       </mat-form-field>
+
       <div class="flex gap-10 w-1/2">
-        <mat-slide-toggle formControlName="paid">Plaćeno</mat-slide-toggle>
-        <mat-slide-toggle formControlName="delivered"
-          >Isporučeno</mat-slide-toggle
-        >
+        <mat-slide-toggle [formField]="orderForm.paid">
+          Plaćeno
+        </mat-slide-toggle>
+
+        <mat-slide-toggle [formField]="orderForm.delivered">
+          Isporučeno
+        </mat-slide-toggle>
       </div>
     </div>
   </div>
 
-  <button mat-flat-button type="submit">Potvrdi</button>
+  <!-- Products -->
+  <div class="flex flex-col gap-4 mt-4">
+    <div class="flex justify-between items-center">
+      <h3>Proizvodi</h3>
+
+      <button mat-flat-button type="button" (click)="addProduct()">
+        <mat-icon>add</mat-icon>
+        Dodaj proizvod
+      </button>
+    </div>
+
+    @for (
+      productRow of orderForm.orderProducts;
+      track productRow;
+      let i = $index
+    ) {
+      <div class="flex gap-4 items-center">
+        <!-- Product -->
+        <mat-form-field class="w-1/2">
+          <mat-label>Proizvod</mat-label>
+
+          <mat-select [formField]="productRow.productId">
+            @for (product of allProducts(); track product.id) {
+              <mat-option [value]="product.id">
+                {{ product.name }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Quantity -->
+        <mat-form-field class="w-1/2">
+          <mat-label>Količina</mat-label>
+
+          <input matInput type="number" [formField]="productRow.quantity" />
+          @if (orderForm.orderProducts().errors().length > 0) {
+            <mat-error>
+              {{ orderForm.orderProducts().errors()[0].message }}
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Remove -->
+        <button
+          mat-icon-button
+          color="warn"
+          type="button"
+          (click)="removeProduct(i)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  <button [disabled]="orderForm().submitting()" mat-flat-button type="submit">
+    Potvrdi
+  </button>
 </form>

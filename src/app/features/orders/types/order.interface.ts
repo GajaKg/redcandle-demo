@@ -8,3 +8,29 @@ export interface Order {
   note: string,
   orderProducts: Product[]
 }
+
+export interface OrderFormModel {
+  paid: boolean;
+  date: Date | null;
+  dateDelivery: Date | null;
+  delivered: boolean;
+  note: string;
+  orderProducts: OrderProductForm[];
+}
+
+export interface OrderProductForm {
+  productId: number | null;
+  quantity: number | null;
+}
+
+
+export interface OrderPost {
+  customerId: number;
+  paid: boolean,
+  dateDelivery: Date | null,
+  date: Date | null,
+  delivered: boolean,
+  note: string | null,
+  orderProducts: OrderProductForm[]
+}
+

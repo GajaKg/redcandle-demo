@@ -1,4 +1,4 @@
-import { Order } from '@/features/orders/types/order.interface';
+import { Order, OrderPost } from '@/features/orders/types/order.interface';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -21,5 +21,9 @@ export class OrderService {
 
   fetchByClientId(id: number): Observable<Order[]> {
     return this.http.get<Order[]>(`${this.url}/client-orders/${id}`);
+  }
+
+  saveOrder(orderPost: OrderPost): Observable<Order> {
+    return this.http.post<Order>(`${this.url}`, orderPost);
   }
 }

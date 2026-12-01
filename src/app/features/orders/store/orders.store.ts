@@ -9,11 +9,14 @@ import { computed, inject } from '@angular/core';
 import { ProductsStore } from '@/features/warehouse/store/products.store';
 import Client from '@/features/clients/types/client.interface';
 import { Product } from '@/features/warehouse/types/product.interface';
-import { Order } from '@/features/orders/types/order.interface';
+import { Order, OrderPost } from '@/features/orders/types/order.interface';
 import { ClientsStore } from '@/features/clients/store/clients.store';
 import { OrderService } from '../services/order.service';
 import { firstValueFrom } from 'rxjs';
 import { SnackBarService } from '@/core/services/snackbar.service';
+import { MESSAGES } from '@/core/constants/messages.constants';
+import { ApiError, RequestResult } from '@/core/types/response.types';
+import { getApiErrorMessage } from '@/core/utilities/get-api-error-message';
 
 type OrdersState = {
   orders: Order[];
@@ -57,6 +60,28 @@ export const OrdersStore = signalStore(
         // patchState(store, { isLoading: false });
         snackbarService.success();
       },
+      async saveOrder(orderPost: OrderPost): Promise<RequestResult<Order>>  {
+        try {
+          const responseOrder: Order = await firstValueFrom(orderService.saveOrder(orderPost));
+
+          patchState(store, (state) => ({
+            orders: [responseOrder, ...state.orders],
+          }));
+
+          return {
+            success: true,
+            data: responseOrder,
+          } satisfies RequestResult<Order>;
+
+        } catch (e: unknown) {
+          console.log(e);
+          // snackbarService.error(e.error?.description || MESSAGES.somethingWentWrong);
+          return {
+            success: false,
+            error: getApiErrorMessage(e),
+          };
+        }
+      }
       // connectCriteria: rxMethod<Criteria>((c$) => c$.pipe(
       //     filter(c => c.from.length >= 3 && c.to.length >= 3),
       //     debounceTime(300),

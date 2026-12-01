@@ -111,7 +111,10 @@ export const ClientsStore = signalStore(
       async getClientById(id: number) {
         const client = await firstValueFrom(clientService.fetchClientById(id));
 
-        patchState(store, { activeClient: client });
+        patchState(store, { 
+          activeClient: client,
+          selectedClientId: id
+         });
       },
     })
   ),

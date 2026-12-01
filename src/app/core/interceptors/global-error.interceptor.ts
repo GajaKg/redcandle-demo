@@ -14,7 +14,7 @@ export const globalErrorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       let errorMessage = 'An unknown error occurred!';
-
+console.log("globalErrorInterceptor")
       // 1. Client-Side or Network Errors
       if (error.error instanceof ErrorEvent) {
         errorMessage = `Client Error: ${error.error.message}`;
@@ -24,7 +24,9 @@ export const globalErrorInterceptor: HttpInterceptorFn = (req, next) => {
       else {
         switch (error.status) {
           case 400:
-            errorMessage = 'Neuspešno! Proverite podatke za unos ponovo.';
+            errorMessage = error.error?.description 
+              ? error.error.description 
+              : 'Neuspešno! Proverite podatke za unos ponovo.';
             break;
           case 401:
             // errorMessage = 'Unauthorized. Redirecting to login...';

@@ -16,7 +16,10 @@ export const appConfig: ApplicationConfig = {
     provideStore(),
     { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
     provideHttpClient(withXhr(),
-      withInterceptors([apiInterceptor, globalErrorInterceptor])
+      withInterceptors([
+        apiInterceptor, 
+        globalErrorInterceptor
+      ])
     ),
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     // importProvidersFrom(

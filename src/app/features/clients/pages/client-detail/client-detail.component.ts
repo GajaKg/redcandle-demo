@@ -65,8 +65,8 @@ export class ClientDetailComponent implements OnInit {
     )
       .subscribe((params: Params) => {
         // this.selectedId = params['id'];
+        console.log(params['id']);
         this.selectedId.set(params['id']);
-        this.clientStore.setSelectedClientId(params['id']);
         this.clientStore.getClientById(params['id']);
       });
 

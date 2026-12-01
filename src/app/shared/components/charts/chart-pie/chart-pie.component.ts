@@ -21,16 +21,17 @@ export class ChartPieComponent {
         type: 'pie',
       },
       labels: ['Zauzeto', 'Rezervisano', 'Slobodan prostor'],
-      dataLabels: {
-        formatter: function (val, opts) {
-          return opts.w.config.series[opts.seriesIndex];
-        },
-      },
+      // dataLabels: {
+      //   formatter: function (val, opts) {
+      //     // return opts!.w!.config.series[opts!.seriesIndex];
+      //     return opts!.w.config.series;
+      //   },
+      // },
       tooltip: {
         y: {
           formatter: function (val, opts) {
             //  let percent = opts.globals.seriesPercent[opts.seriesIndex][opts.dataPointIndex];
-            const percent = opts.globals.seriesPercent[opts.seriesIndex][0];
+            const percent = opts!['globals'].seriesPercent[opts!.seriesIndex][0];
             const value = percent ? percent.toFixed(0) + '%' : percent + '%';
             return `<span class='text-white'>${value}</span>`;
           },
