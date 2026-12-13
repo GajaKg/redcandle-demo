@@ -1,0 +1,136 @@
+<table mat-table [dataSource]="dataSource">
+  <!-- # Column -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>#</th>
+    <td mat-cell *matCellDef="let element; let i = index" class="w-12">
+      {{ i + 1 }}.
+    </td>
+  </ng-container>
+
+  <!-- Category Column -->
+  <ng-container matColumnDef="categoryName">
+    <th mat-header-cell *matHeaderCellDef>Kategorija</th>
+    <td mat-cell *matCellDef="let element">
+      @if (element.id == editElement?.id) {
+        <mat-form-field (click)="$event.stopPropagation()">
+          <mat-label>Izaberi kategoriju (fix treba id kategorije)</mat-label>
+          <mat-select
+            matNativeControl
+            required
+            [(ngModel)]="editElement!.categoryId"
+          >
+            @for (category of categories(); track category) {
+              <mat-option [value]="category.id">
+                {{ category.name }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      } @else {
+        {{ element.product.categoryName }}
+      }
+    </td>
+  </ng-container>
+
+  <!-- Product Column -->
+  <ng-container matColumnDef="productName">
+    <th mat-header-cell *matHeaderCellDef>Proizvod</th>
+    <td mat-cell *matCellDef="let element">
+      @if (element.id == editElement?.id) {
+        <mat-form-field (click)="$event.stopPropagation()">
+          <mat-label>Naziv proizvoda</mat-label>
+          <input matInput [(ngModel)]="editElement!.name" />
+        </mat-form-field>
+      } @else {
+        {{ element.product.name }}
+      }
+    </td>
+  </ng-container>
+
+  <!-- quantity Column -->
+  <ng-container matColumnDef="quantity">
+    <th mat-header-cell *matHeaderCellDef>Na stanju</th>
+    <td mat-cell *matCellDef="let element">
+      @if (element.id == editElement?.id) {
+        <mat-form-field (click)="$event.stopPropagation()">
+          <mat-label>Količina</mat-label>
+          <input matInput [(ngModel)]="editElement!.quantity" type="number" />
+        </mat-form-field>
+      } @else {
+        {{ element.quantity }}
+      }
+    </td>
+  </ng-container>
+
+  <!-- Reserved Column -->
+  <ng-container matColumnDef="reserved">
+    <th mat-header-cell *matHeaderCellDef>Rezervisano</th>
+    <td mat-cell *matCellDef="let element">
+      @if (element.id == editElement?.id) {
+        <mat-form-field (click)="$event.stopPropagation()">
+          <mat-label>Količina</mat-label>
+          <input
+            matInput
+            [(ngModel)]="editElement!.stockCapacity"
+            type="number"
+          />
+        </mat-form-field>
+      } @else {
+        {{ element.reserved }}
+      }
+    </td>
+  </ng-container>
+
+  <!-- Available Column -->
+  <ng-container matColumnDef="available">
+    <th mat-header-cell *matHeaderCellDef>Dostupno</th>
+    <td mat-cell *matCellDef="let element">
+      <span
+        [ngClass]="{
+          'text-green-500': element.quantity - element.reserved > 0,
+          'text-red-500': element.quantity - element.reserved <= 0,
+        }"
+      >
+        {{ element.quantity - element.reserved }}
+      </span>
+    </td>
+  </ng-container>
+
+  <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let element" class="w-36 !text-right">
+      <div class="inline mr-8">
+        @if (element.id == editElement?.id) {
+          <button (click)="onCancel(); $event.stopPropagation()" class="mr-2">
+            <mat-icon class="text-red-700">cancel</mat-icon>
+          </button>
+          <button (click)="onEditProductConfirmed(); $event.stopPropagation()">
+            <mat-icon class="text-green-700">check_circle</mat-icon>
+          </button>
+        } @else {
+          <button (click)="onEditProduct(element); $event.stopPropagation()">
+            <mat-icon class="text-green-700">edit</mat-icon>
+          </button>
+        }
+      </div>
+      <button (click)="onDeleteProduct(element.id); $event.stopPropagation()">
+        <mat-icon class="text-red-700">delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr
+    (click)="navigate(row.id)"
+    mat-row
+    *matRowDef="let row; columns: displayedColumns"
+  ></tr>
+</table>
+
+<mat-paginator
+  [pageSizeOptions]="[5, 10, 20]"
+  showFirstLastButtons
+  aria-label="Select page of periodic elements"
+>
+</mat-paginator>

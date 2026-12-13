@@ -7,7 +7,7 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatListModule } from '@angular/material/list';
-import { MatDialog,  } from '@angular/material/dialog';
+import { MatDialog, } from '@angular/material/dialog';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,53 +19,52 @@ import { Route } from '@/app.routes';
 import { CardComponent } from '@/shared/components/card/card.component';
 import { CategoriesStore } from '@/features/categories/store/categories.store';
 import { AddCategoryDialogComponent } from '@/features/categories/components/add-category-dialog/add-category-dialog.component';
+import { WarehouseStore } from '../../store/warehouse.store';
+import { CommonModule, NgClass } from '@angular/common';
 
 
 
 @Component({
-    selector: 'app-product-list',
-    imports: [
-        CardComponent,
-        ProductFormComponent,
-        FormsModule,
-        MatFormFieldModule,
-        MatSelectModule,
-        MatInputModule,
-        MatListModule,
-        TitleCardComponent,
-        MatButtonModule,
-        MatPaginatorModule,
-        MatTableModule,
-        MatIconModule,
-        ReactiveFormsModule,
-        ProductFormComponent,
-    ],
-    templateUrl: './product-list.component.html',
-    styleUrl: './product-list.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+  imports: [
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    MatListModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatTableModule,
+    MatIconModule,
+    ReactiveFormsModule,
+    NgClass,
+    CommonModule
+  ],
+  selector: 'app-warehouse-product-list',
+  styleUrl: './warehouse-product-list.component.scss',
+  templateUrl: './warehouse-product-list.component.html',
 })
-export class ProductListComponent implements OnInit {
-  // private readonly formBuilder = inject(FormBuilder);
-  private readonly productsStore = inject(ProductsStore);
+export class WarehouseProductListComponent {
+   // private readonly formBuilder = inject(FormBuilder);
+  private readonly warehouseStore = inject(WarehouseStore);
   private readonly categoriesStore = inject(CategoriesStore);
   private readonly router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
-  readonly dialog = inject(MatDialog);
 
   protected displayedColumns: string[] = [
     'id',
-    'product',
+    'productName',
     'categoryName',
     'quantity',
-    'stockCapacity',
+    'reserved',
+    'available',
     'actions',
   ];
 
-  protected readonly products = computed(() => this.productsStore.products());
+  protected readonly stock = computed(() => this.warehouseStore.stock());
   protected readonly categories = computed(() =>
     this.categoriesStore.categories()
   );
-  public dataSource = new MatTableDataSource<Product>(this.products());
+  public dataSource = new MatTableDataSource<Product>(this.stock());
 
   public editElement?: null | ProductEdit = null;
 
@@ -73,36 +72,21 @@ export class ProductListComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      this.dataSource.data = this.products();
+      this.dataSource.data = this.stock();
     });
   }
 
   ngOnInit() {
-    this.productsStore.fetchProducts();
+    this.warehouseStore.fetchProducts();
     this.categoriesStore.getCategories();
   }
   ngAfterViewInit() {
     this.dataSource.paginator = this.paginator;
   }
 
-  onSubmit(product: Partial<Product>) {
-    const name = product.name || '';
-    const reserved = product.reserved || 0;
-    const categoryId = product.categoryId;
-    const quantity = product.quantity || 0;
-    const stockCapacity = product.stockCapacity || 0;
-
-    this.productsStore.addProduct({
-      categoryId: categoryId,
-      name: name,
-      quantity: quantity,
-      reserved: reserved,
-      stockCapacity: stockCapacity,
-    });
-  }
 
   onDeleteProduct(id: number) {
-    this.productsStore.deleteProduct(id);
+    // this.productsStore.deleteProduct(id);
   }
 
   onEditProduct(product: ProductEdit) {
@@ -112,17 +96,17 @@ export class ProductListComponent implements OnInit {
 
   onEditProductConfirmed() {
     console.log("EDIT", this.editElement)
-    if (this.editElement) {
-      this.productsStore.editProduct({
-        id: this.editElement.id,
-        categoryId: this.editElement.categoryId,
-        name: this.editElement.name,
-        quantity: this.editElement.quantity,
-        reserved: this.editElement.reserved,
-        stockCapacity: this.editElement.stockCapacity,
-      });
-      this.editElement = null;
-    }
+    // if (this.editElement) {
+    //   this.productsStore.editProduct({
+    //     id: this.editElement.id,
+    //     categoryId: this.editElement.categoryId,
+    //     name: this.editElement.name,
+    //     quantity: this.editElement.quantity,
+    //     reserved: this.editElement.reserved,
+    //     stockCapacity: this.editElement.stockCapacity,
+    //   });
+    //   this.editElement = null;
+    // }
   }
 
   onCancel() {
@@ -135,18 +119,5 @@ export class ProductListComponent implements OnInit {
     });
   }
 
-  navigateToCategory(categoryId: number) {
-    this.router.navigate([
-      `${Route.Categories}/${Route.CategoryDetail}`,
-      categoryId,
-    ]);
-  }
 
-  openAddCategory() {
-    const dialogRef = this.dialog.open(AddCategoryDialogComponent);
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(`Dialog result: ${result}`);
-    });
-  }
 }
