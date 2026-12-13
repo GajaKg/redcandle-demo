@@ -99,7 +99,7 @@ export class CategoryDetailComponent implements OnInit {
   onDeleteCategory() {
     if (!this.category()) return;
     this._categoriesStore.deleteCategory(this.category()!.id);
-    this.router.navigate([Route.Production]);
+    this.router.navigate([Route.Warehouse]);
   }
 
 

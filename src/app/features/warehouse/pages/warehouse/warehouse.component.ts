@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-    selector: 'app-production',
+    selector: 'app-warehouse',
     imports: [RouterOutlet],
-    templateUrl: './production.component.html',
-    styleUrl: './production.component.scss',
+    templateUrl: './warehouse.component.html',
+    styleUrl: './warehouse.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ProductionComponent {
+export class WarehouseComponent {
 
 }

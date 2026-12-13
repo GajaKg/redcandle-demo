@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { ProductionComponent } from './features/warehouse/pages/production/production.component';
-import { ProductListComponent } from './features/warehouse/pages/production/product-list/product-list.component';
-import { ProductDetailComponent } from './features/warehouse/pages/production/product-detail/product-detail.component';
+import { WarehouseComponent } from './features/warehouse/pages/warehouse/warehouse.component';
+import { ProductListComponent } from './features/warehouse/pages/warehouse/product-list/product-list.component';
+import { ProductDetailComponent } from './features/warehouse/pages/warehouse/product-detail/product-detail.component';
 import { CategoryDetailComponent } from './features/categories/pages/category-detail/category-detail.component';
 import { ClientsComponent } from './features/clients/pages/client-list/client-list.component';
 import { ClientDetailComponent } from './features/clients/pages/client-detail/client-detail.component';
@@ -9,7 +9,7 @@ import { ClientDetailComponent } from './features/clients/pages/client-detail/cl
 export enum Route {
   Clients = 'clients',
   ClientDetail = 'client-detail',
-  Production = 'production',
+  Warehouse = 'warehouse',
   ProductList = 'product-list',
   Categories = 'categories',
   CategoryDetail = 'category-detail',
@@ -29,8 +29,8 @@ export const routes: Routes = [
     // canActivate: [() => inject(GuardService).canActivateScheduler()]
   },
   {
-    path: Route.Production,
-    component: ProductionComponent,
+    path: Route.Warehouse,
+    component: WarehouseComponent,
     // canActivate: [() => inject(GuardService).canActivateScheduler()]
     children: [
       {
