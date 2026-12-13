@@ -4,6 +4,7 @@ export interface Order {
   id: number;
   paid: boolean,
   date: Date | string,
+  dateDelivery: Date | null;
   delivered: boolean,
   note: string,
   orderProducts: Product[]

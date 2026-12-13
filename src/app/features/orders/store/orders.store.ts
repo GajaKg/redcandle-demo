@@ -60,7 +60,7 @@ export const OrdersStore = signalStore(
         // patchState(store, { isLoading: false });
         snackbarService.success();
       },
-      async saveOrder(orderPost: OrderPost): Promise<RequestResult<Order>>  {
+      async saveOrder(orderPost: OrderPost): Promise<RequestResult<Order>> {
         try {
           const responseOrder: Order = await firstValueFrom(orderService.saveOrder(orderPost));
 
@@ -71,6 +71,28 @@ export const OrdersStore = signalStore(
           return {
             success: true,
             data: responseOrder,
+          } satisfies RequestResult<Order>;
+
+        } catch (e: unknown) {
+          console.log(e);
+          // snackbarService.error(e.error?.description || MESSAGES.somethingWentWrong);
+          return {
+            success: false,
+            error: getApiErrorMessage(e),
+          };
+        }
+      },
+      async deleteOrder(id: number): Promise<RequestResult<Order>> {
+        try {
+          const deletedOrder: Order = await firstValueFrom(orderService.deleteOrder(id));
+
+          // patchState(store, (state) => ({
+          //   orders: state.orders.filter(order => order.id !== deletedOrder.id),
+          // }));
+
+          return {
+            success: true,
+            data: deletedOrder,
           } satisfies RequestResult<Order>;
 
         } catch (e: unknown) {

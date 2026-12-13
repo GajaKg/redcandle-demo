@@ -26,4 +26,7 @@ export class OrderService {
   saveOrder(orderPost: OrderPost): Observable<Order> {
     return this.http.post<Order>(`${this.url}`, orderPost);
   }
+  deleteOrder(id: number): Observable<Order> {
+    return this.http.delete<Order>(`${this.url}/${id}`);
+  }
 }
