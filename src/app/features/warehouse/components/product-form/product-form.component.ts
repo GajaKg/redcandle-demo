@@ -20,6 +20,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { ProductsStore } from '../../store/products.store';
+import { ProductStockCreate } from '../../types/stock.interface';
 
 @Component({
     selector: 'app-product-form',
@@ -39,12 +40,7 @@ export class ProductFormComponent {
   private readonly _productStore = inject(ProductsStore);
   private readonly formBuilder = inject(FormBuilder);
   protected form!: FormGroup;
-  @Output() public submitEmit = new EventEmitter<{
-    categoryId: number;
-    name: string;
-    quantity: number;
-    stockCapacity: number;
-  }>();
+  @Output() public submitEmit = new EventEmitter<ProductStockCreate>();
 
   protected categories = computed(() => this._productStore.categories())
 
@@ -59,29 +55,29 @@ export class ProductFormComponent {
   initForm() {
     this.form = this.formBuilder.group({
       category: ['', [Validators.required]],
-      name: ['', [Validators.required]],
-      quantity: ['', [Validators.required]],
-      capacity: ['', [Validators.required]],
+      productName: ['', [Validators.required]],
+      quantity: [''],
+      reserved: [''],
     });
   }
 
   onSubmit() {
     if (
       this.form.controls['category'].errors ||
-      this.form.controls['name'].errors ||
-      this.form.controls['capacity'].errors ||
+      this.form.controls['productName'].errors ||
+      this.form.controls['reserved'].errors ||
       this.form.controls['quantity'].errors
     ) {
-      alert('Unesite podatke');
+      // alert('Unesite podatke');
       return;
     }
 
     const categoryId = this.form.controls['category'].value;
-    const name = this.form.controls['name'].value;
+    const productName = this.form.controls['productName'].value;
     const quantity = this.form.controls['quantity'].value;
-    const stockCapacity = this.form.controls['capacity'].value;
+    const reserved = this.form.controls['reserved'].value;
 
-    this.submitEmit.emit({ categoryId, name, quantity, stockCapacity });
+    this.submitEmit.emit({ categoryId, productName, quantity, reserved } as ProductStockCreate);
     this.form.reset();
   }
 

@@ -16,7 +16,7 @@ import { Category } from '@/features/categories/types/category.interface';
 import { SnackBarService } from '@/core/services/snackbar.service';
 import { CategoriesService } from '@/features/categories/services/categories.service';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Stock } from '../types/stock.interface';
+import { ProductStockCreate, Stock } from '../types/stock.interface';
 import { WarehouseService } from '../services/warehouse.service';
 
 
@@ -42,6 +42,13 @@ export const WarehouseStore = signalStore(
 
         patchState(store, (state) => ({
           stock: [...stock],
+        }));
+      },
+      async createProduct(productStock: ProductStockCreate) {
+        const response = await firstValueFrom(warehouseService.post(productStock));
+        console.log(response);
+        patchState(store, (state) => ({
+          stock: [...state.stock, response],
         }));
       },
     })

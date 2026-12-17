@@ -22,8 +22,16 @@ export interface StockUpdate {
   reserved: number,
   product: StockProduct
 }
+
 export interface StockUpdateProduct {
   id: number,
   name: string,
   category: StockCategory
+}
+
+export interface ProductStockCreate {
+  categoryId: number,
+  productName: string,
+  quantity: number,
+  reserved: number,
 }

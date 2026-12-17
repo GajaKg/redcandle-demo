@@ -3,7 +3,7 @@ import { Product, ProductEdit } from '@/features/warehouse/types/product.interfa
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Stock } from '../types/stock.interface';
+import { ProductStockCreate, Stock } from '../types/stock.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -19,8 +19,8 @@ export class WarehouseService {
     });
   }
 
-  post(product: Partial<Product>): Observable<Product> {
-    return this.http.post<Product>(this.url, product);
+  post(product: Partial<ProductStockCreate>): Observable<ProductStockCreate> {
+    return this.http.post<ProductStockCreate>(this.url, product);
   }
 
   put(product: ProductEdit): Observable<Product> {

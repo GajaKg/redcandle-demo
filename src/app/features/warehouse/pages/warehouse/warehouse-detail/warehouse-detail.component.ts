@@ -20,6 +20,8 @@ import { CardComponent } from '@/shared/components/card/card.component';
 import { CategoriesStore } from '@/features/categories/store/categories.store';
 import { AddCategoryDialogComponent } from '@/features/categories/components/add-category-dialog/add-category-dialog.component';
 import { WarehouseProductListComponent } from '@/features/warehouse/components/warehouse-product-list/warehouse-product-list.component';
+import { WarehouseStore } from '@/features/warehouse/store/warehouse.store';
+import { ProductStockCreate } from '@/features/warehouse/types/stock.interface';
 
 
 
@@ -50,6 +52,7 @@ export class WarehouseDetailComponent implements OnInit {
   // private readonly formBuilder = inject(FormBuilder);
   private readonly productsStore = inject(ProductsStore);
   private readonly categoriesStore = inject(CategoriesStore);
+  private readonly warehouseStore = inject(WarehouseStore);
   private readonly router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   readonly dialog = inject(MatDialog);
@@ -87,20 +90,18 @@ export class WarehouseDetailComponent implements OnInit {
     this.dataSource.paginator = this.paginator;
   }
 
-  onSubmit(product: Partial<Product>) {
-    const name = product.name || '';
+  onSubmit(product: ProductStockCreate) {
+    const productName = product.productName || '';
     const reserved = product.reserved || 0;
     const categoryId = product.categoryId;
     const quantity = product.quantity || 0;
-    const stockCapacity = product.stockCapacity || 0;
 
-    this.productsStore.addProduct({
-      categoryId: categoryId,
-      name: name,
-      quantity: quantity,
-      reserved: reserved,
-      stockCapacity: stockCapacity,
-    });
+    this.warehouseStore.createProduct({
+      categoryId,
+      productName,
+      quantity,
+      reserved
+    } as ProductStockCreate);
   }
 
   onDeleteProduct(id: number) {

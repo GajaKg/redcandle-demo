@@ -27,7 +27,7 @@
           </mat-select>
         </mat-form-field>
       } @else {
-        {{ element.product.category.name }}
+        {{ element.product?.category?.name }}
       }
     </td>
   </ng-container>
@@ -42,7 +42,7 @@
           <input matInput [(ngModel)]="editElement!.product.name" />
         </mat-form-field>
       } @else {
-        {{ element.product.name }}
+        {{ element.product?.name }}
       }
     </td>
   </ng-container>
