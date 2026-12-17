@@ -51,6 +51,15 @@ export const WarehouseStore = signalStore(
           stock: [...state.stock, response],
         }));
       },
+      async deleteProduct(id: number) {
+        const responseId = await firstValueFrom(warehouseService.delete(id));
+        console.log(id);
+        patchState(store, (state) => ({
+          stock: state.stock.filter((s: any) => {
+            return s.id !== responseId;
+          }),
+        }));
+      },
     })
   ),
   withComputed((store) => {

@@ -81,7 +81,7 @@ export class WarehouseProductListComponent {
 
 
   onDeleteProduct(id: number) {
-    // this.productsStore.deleteProduct(id);
+    this.warehouseStore.deleteProduct(id);
   }
 
   onEditProduct(stock: Stock) {
