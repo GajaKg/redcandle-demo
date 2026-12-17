@@ -1,3 +1,5 @@
+import { Category } from "@/features/categories/types/category.interface";
+
 export interface Stock {
   id: number,
   quantity: number,
@@ -8,5 +10,20 @@ export interface Stock {
 export interface StockProduct {
   id: number,
   name: string,
-  categoryName: string,
+  category: StockCategory
+}
+
+export interface StockCategory extends Omit<Category, "products"> { };
+
+
+export interface StockUpdate {
+  id: number,
+  quantity: number,
+  reserved: number,
+  product: StockProduct
+}
+export interface StockUpdateProduct {
+  id: number,
+  name: string,
+  category: StockCategory
 }

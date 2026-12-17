@@ -1,4 +1,4 @@
-import { Component, computed, inject, ViewChild, effect, ChangeDetectionStrategy, OnInit } from '@angular/core';
+import { Component, computed, inject, ViewChild, effect } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,20 +7,15 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatListModule } from '@angular/material/list';
-import { MatDialog, } from '@angular/material/dialog';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ProductFormComponent } from '@/features/warehouse/components/product-form/product-form.component';
-import { TitleCardComponent } from '@/shared/components/title-card/title-card.component';
-import { ProductsStore } from '@/features/warehouse/store/products.store';
-import { Product, ProductEdit } from '@/features/warehouse/types/product.interface';
+import { Product } from '@/features/warehouse/types/product.interface';
 import { Route } from '@/app.routes';
-import { CardComponent } from '@/shared/components/card/card.component';
 import { CategoriesStore } from '@/features/categories/store/categories.store';
-import { AddCategoryDialogComponent } from '@/features/categories/components/add-category-dialog/add-category-dialog.component';
 import { WarehouseStore } from '../../store/warehouse.store';
 import { CommonModule, NgClass } from '@angular/common';
+import { Stock } from '../../types/stock.interface';
 
 
 
@@ -66,7 +61,7 @@ export class WarehouseProductListComponent {
   );
   public dataSource = new MatTableDataSource<Product>(this.stock());
 
-  public editElement?: null | ProductEdit = null;
+  public editElement?: null | Stock = null;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -89,14 +84,14 @@ export class WarehouseProductListComponent {
     // this.productsStore.deleteProduct(id);
   }
 
-  onEditProduct(product: ProductEdit) {
+  onEditProduct(stock: Stock) {
 
-    this.editElement = { ...product };
+    this.editElement = { ...stock };
   }
 
   onEditProductConfirmed() {
     console.log("EDIT", this.editElement)
-    // if (this.editElement) {
+    if (this.editElement) {
     //   this.productsStore.editProduct({
     //     id: this.editElement.id,
     //     categoryId: this.editElement.categoryId,
@@ -106,7 +101,7 @@ export class WarehouseProductListComponent {
     //     stockCapacity: this.editElement.stockCapacity,
     //   });
     //   this.editElement = null;
-    // }
+    }
   }
 
   onCancel() {
